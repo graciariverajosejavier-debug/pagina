@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import { ALBUMS, type Album } from "@/lib/albums-data";
 import CocoChat from "@/components/coco-chat";
 
@@ -129,6 +128,12 @@ export default function Home() {
               </a>
             </div>
           </div>
+          <div className="hero-photo">
+            <img
+              src="/images/alvaro_diaz.jpg"
+              alt="Álvaro Díaz"
+            />
+          </div>
           <div className="hero-scroll">Explora hacia abajo</div>
         </div>
       </section>
@@ -137,12 +142,9 @@ export default function Home() {
       <section className="bio-section" id="bioSection">
         <div className="bio-inner">
           <div className="bio-photo">
-            <Image
+            <img
               src="/images/alvaro_diaz.jpg"
               alt="Álvaro Díaz"
-              fill
-              style={{ objectFit: "cover", objectPosition: "top center" }}
-              priority
             />
           </div>
           <div className="bio-content">
@@ -253,13 +255,14 @@ export default function Home() {
             className="album-card"
             onClick={() => openModal(album)}
           >
-            <div className="cover-wrap">
-              <Image
+            <div
+              className="cover-wrap"
+              style={{ backgroundImage: `url(${album.cover})` }}
+            >
+              <img
                 src={album.cover}
                 alt={album.title}
-                fill
-                style={{ objectFit: "cover" }}
-                sizes="(max-width: 600px) 50vw, (max-width: 800px) 50vw, 33vw"
+                loading="lazy"
               />
               <div className="vinyl-shell">
                 <div
@@ -305,12 +308,10 @@ export default function Home() {
             <>
               <div className="modal-header">
                 <div className="modal-cover">
-                  <Image
+                  <img
                     src={selectedAlbum.cover}
                     alt={selectedAlbum.title}
-                    width={180}
-                    height={180}
-                    style={{ objectFit: "cover", display: "block" }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                 </div>
                 <div className="modal-info">
