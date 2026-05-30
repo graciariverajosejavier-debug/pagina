@@ -214,17 +214,19 @@ export default function CocoChat() {
         </div>
 
         <div className="coco-messages" ref={messagesRef}>
-          {messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={`coco-msg ${msg.sender}`}
-              dangerouslySetInnerHTML={{
-                __html: msg.sender === "bot" ? msg.html : "",
-              }}
-            >
-              {msg.sender === "user" ? msg.html : null}
-            </div>
-          ))}
+          {messages.map((msg) =>
+            msg.sender === "bot" ? (
+              <div
+                key={msg.id}
+                className="coco-msg bot"
+                dangerouslySetInnerHTML={{ __html: msg.html }}
+              />
+            ) : (
+              <div key={msg.id} className="coco-msg user">
+                {msg.html}
+              </div>
+            )
+          )}
           {embeds.map((embed) => (
             <div key={`embed-${embed.id}`} className="coco-spotify-embed">
               <iframe
