@@ -314,13 +314,12 @@
   border-radius: 16px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 420px 1fr;
 }
 .bio-photo {
   position: relative;
   background: #0d0d0d;
   overflow: hidden;
-  min-height: 360px;
 }
 .bio-photo img {
   width: 100%;
@@ -814,7 +813,7 @@ footer {
 /* ─── RESPONSIVE ─── */
 @media (max-width: 800px) {
   .bio-inner { grid-template-columns: 1fr; }
-  .bio-photo { min-height: 260px; }
+  .bio-photo { min-height: 340px; }
   .bio-photo::after { background: linear-gradient(to bottom, transparent 60%, var(--card) 100%); }
   .bio-content { padding: 24px; }
 }
